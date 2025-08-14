@@ -24,10 +24,10 @@ public:
     str.reserve(length);
 
     for (std::size_t i = 0; i < length; i++) {
-      bool small = stream.next<bool>();
+      bool smallBool = stream.next<bool>();
       T value;
       do {
-        value = small ? stream.next<T>(7) : stream.next<T>();
+        value = smallBool ? stream.next<T>(7) : stream.next<T>();
       } while (value == '\0');
       str.push_back(value);
     }
@@ -54,9 +54,9 @@ template <typename T>
 Gen<T> character() {
   return [](const Random &random, int /*size*/) {
     auto stream = ::rc::detail::bitStreamOf(random);
-    bool small = stream.next<bool>();
+    bool smallBool = stream.next<bool>();
     T value;
-    while ((value = small ? stream.next<T>(7) : stream.next<T>()) == '\0') {
+    while ((value = smallBool ? stream.next<T>(7) : stream.next<T>()) == '\0') {
       // Do nothing
     }
 
